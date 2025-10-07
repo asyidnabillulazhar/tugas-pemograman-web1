@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Pantai Sawarna</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .popup-content {
+            position: relative;
+        }
+
+        .back-icon {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(230, 74, 25, 0.85);
+            color: white;
+            border: none;
+            font-size: 20px;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .back-icon:hover {
+            background: rgba(255, 112, 67, 1);
+        }
+
+        .popup-description {
+            font-size: 16px;
+            color: #5D4037;
+            background: #FFF3E0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+<table class="layout" cellspacing="0" cellpadding="0">
+    <tr>
+        <td colspan="2" class="header">
+            <h1>PANTAI SAWARNA</h1>
+            <p>Galeri Keindahan Sunset dan Laut Selatan Banten</p>
+        </td>
+    </tr>
+
+    <tr>
+        <td class="sidebar" valign="top">
+            <h3>Menu</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </td>
+
+        <td class="content" valign="top">
+            <h2>Galeri Pantai Sawarna</h2>
+            <p>Klik gambar untuk melihat deskripsi keindahan Pantai Sawarna.</p>
+
+            <table class="gallery-table" cellpadding="10" cellspacing="10">
+                <tr align="center">
+                    <td>
+                        <img src="1.jpeg" class="gallery-img" alt="Batu Layar" onclick="showPopup('batu')">
+                        <h3>Batu Layar</h3>
+                    </td>
+                    <td>
+                        <img src="2.jpeg" class="gallery-img" alt="Laguna Sawarna" onclick="showPopup('laguna')">
+                        <h3>Laguna Sawarna</h3>
+                    </td>
+                    <td>
+                        <img src="3.jpeg" class="gallery-img" alt="Sunset Sawarna" onclick="showPopup('sunset')">
+                        <h3>Sunset Sawarna</h3>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+
+    <tr>
+        <td colspan="2" class="footer">
+             ASYID NABILUL AZHAR (231011402468) | 2025 Wisata Pantai Sawarna | <a href="contact.html">Hubungi Kami</a>
+        </td>
+    </tr>
+</table>
+
+<div id="popup" class="popup">
+    <div class="popup-content" id="popup-content">
+        <button class="back-icon" onclick="closePopup()">←</button>
+        <img id="popup-img" src="" alt="Gambar Pantai Sawarna">
+        <h2 id="popup-title"></h2>
+        <div id="popup-description" class="popup-description"></div>
+    </div>
+</div>
+
+<script>
+function showPopup(place) {
+    const popup = document.getElementById("popup");
+    const img = document.getElementById("popup-img");
+    const title = document.getElementById("popup-title");
+    const desc = document.getElementById("popup-description");
+
+    if (place === "batu") {
+        img.src = "1.jpeg";
+        title.textContent = "Batu Layar Sawarna";
+        desc.textContent = "Ikon utama Pantai Sawarna, batu besar menyerupai layar kapal yang megah di tepi Samudra Hindia.";
+    } else if (place === "laguna") {
+        img.src = "2.jpeg";
+        title.textContent = "Laguna Sawarna";
+        desc.textContent = "Area perairan tenang dengan air biru jernih yang cocok untuk berenang santai.";
+    } else if (place === "sunset") {
+        img.src = "3.jpeg";
+        title.textContent = "Sunset di Sawarna";
+        desc.textContent = "Spot favorit wisatawan untuk menikmati pemandangan matahari terbenam yang dramatis.";
+    }
+    popup.style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+</body>
+</html>
